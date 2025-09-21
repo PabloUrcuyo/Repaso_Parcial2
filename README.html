@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>README - CRUD Productos (PHP + MySQL)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style> body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;max-width:900px;margin:40px auto;padding:0 16px;line-height:1.5} code{background:#eee;padding:.1rem .3rem;border-radius:4px}</style>
+  </head>
+  <body>
+    <h1>CRUD Productos (PHP + MySQL)</h1>
+    <p>Proyecto mínimo en PHP (PDO) para realizar CRUD sobre la tabla <strong>productos</strong> con llave foránea a <strong>marcas</strong>.</p>
+    <h2>Requerimientos</h2>
+    <ul>
+      <li>PHP 8.x con extensiones <code>pdo_mysql</code></li>
+      <li>Servidor web (Apache o el embebido de PHP)</li>
+      <li>MySQL / MariaDB (ya tienes las tablas creadas)</li>
+    </ul>
+    <h2>Configuración</h2>
+    <ol>
+      <li>Edita <code>config.php</code> si tus credenciales cambian (ahora mismo usa host=localhost, port=3307, db=db_empresa, user=root).</li>
+      <li>Arranca el servidor embebido de PHP dentro de la carpeta del proyecto:<br>
+        <code>php -S localhost:8000</code></li>
+      <li>Abre <a href="http://localhost:8000/index.php">http://localhost:8000/index.php</a>.</li>
+    </ol>
+    <h2>Notas</h2>
+    <ul>
+      <li>Uso de <strong>PDO</strong> con <em>prepared statements</em> y manejo básico de errores.</li>
+      <li>Bootstrap 5 vía CDN para estilos rápidos.</li>
+      <li>Validaciones mínimas en servidor. Puedes añadir validación en cliente si lo deseas.</li>
+    </ul>
+    <h2>SQL de referencia (opcional)</h2>
+    <pre><code>CREATE TABLE marcas (
+  idmarca SMALLINT PRIMARY KEY AUTO_INCREMENT,
+  marca VARCHAR(50) NOT NULL
+);
+CREATE TABLE productos (
+  idProducto INT PRIMARY KEY AUTO_INCREMENT,
+  producto VARCHAR(50) NOT NULL,
+  idMarca SMALLINT NOT NULL,
+  descripcion VARCHAR(100),
+  precio_costo DECIMAL(8,2) NOT NULL,
+  precio_venta DECIMAL(8,2) NOT NULL,
+  existencia INT NOT NULL,
+  CONSTRAINT fk_marca FOREIGN KEY (idMarca) REFERENCES marcas(idmarca)
+);</code></pre>
+  </body>
+</html>
